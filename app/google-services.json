@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "885326478837",
+    "project_id": "nako-33ade",
+    "storage_bucket": "nako-33ade.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:885326478837:android:1e43cfbc17567e6a3ff4bc",
+        "android_client_info": {
+          "package_name": "com.umar.nako"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBroboiEgG-bldWWrjh72CqdSOhyYHabZ0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

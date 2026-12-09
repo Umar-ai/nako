@@ -25,7 +25,7 @@ import com.google.android.material.color.MaterialColors;
 public class VoiceOrbView extends View {
 
     private static final long CYCLE_MS = 2400L;       // One full ripple cycle (two core pulses).
-    private static final long INTRO_MS = 500L;        // Glow and ripples fade in over this time.
+    private static final long INTRO_MS = 200L;        // Glow and ripples fade in over this time.
     private static final int RIPPLE_COUNT = 3;
     private static final float CORE_RATIO = 40f / 280f;
     private static final float PULSE_AMPLITUDE = 0.10f;

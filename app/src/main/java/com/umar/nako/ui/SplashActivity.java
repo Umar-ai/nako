@@ -20,18 +20,22 @@ import com.umar.nako.databinding.ActivitySplashBinding;
 /**
  * Launcher screen. The system splash (Android 12+ SplashScreen API) shows the orb core, then this
  * in-app splash takes over with the pulsing orb and the letter-by-letter NAKO wordmark.
- * After about 2.5 seconds it routes to Home (logged in) or Login (logged out).
- * All animation runs on the UI thread through animators; no work blocks it.
+ * After about 2.2 seconds it routes to Home (logged in) or Login (logged out).
+ * <p>
+ * Startup notes: the animation starts in onStart(), before the first frame, with no lead-in delay.
+ * Do NOT add SplashScreen.setOnExitAnimationListener(): it makes the system wait for the app to
+ * take over the splash view and adds a visible delay on Android 12+.
+ * All animation runs through animators; no work blocks the UI thread.
  */
 public class SplashActivity extends AppCompatActivity {
 
-    // Timeline in milliseconds.
-    private static final long LETTERS_START_MS = 350L;
+    // Timeline in milliseconds. Letters start immediately.
+    private static final long LETTERS_START_MS = 0L;
     private static final long LETTER_STAGGER_MS = 200L;
     private static final long LETTER_DURATION_MS = 500L;
-    private static final long EXIT_START_MS = 2150L;
+    private static final long EXIT_START_MS = 1800L;
     private static final long EXIT_DURATION_MS = 350L;
-    private static final long TOTAL_MS = 2500L;
+    private static final long TOTAL_MS = 2150L;
     private static final long REDUCED_MOTION_TOTAL_MS = 800L;
 
     private static final float LETTER_RISE_DP = 14f;
