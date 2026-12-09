@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NAKO palette: LIGHT mode. Same names are redefined in values-night/colors.xml. -->
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Primary: black -->
+    <color name="nako_primary">#000000</color>
+    <color name="nako_on_primary">#FFFFFF</color>
+    <color name="nako_primary_container">#EDEDEF</color>
+    <color name="nako_on_primary_container">#000000</color>
+
+    <!-- Secondary: white -->
+    <color name="nako_secondary">#FFFFFF</color>
+    <color name="nako_on_secondary">#000000</color>
+    <color name="nako_secondary_container">#F3F1F7</color>
+    <color name="nako_on_secondary_container">#1C1B20</color>
+
+    <!-- Accent: soft violet (contrast on white = 5.0:1) -->
+    <color name="nako_accent">#7A5CCB</color>
+    <color name="nako_on_accent">#FFFFFF</color>
+    <color name="nako_accent_container">#E6DEFF</color>
+    <color name="nako_on_accent_container">#2B1A66</color>
+
+    <!-- Surfaces -->
+    <color name="nako_background">#FFFFFF</color>
+    <color name="nako_on_background">#0B0B0D</color>
+    <color name="nako_surface">#FFFFFF</color>
+    <color name="nako_on_surface">#0B0B0D</color>
+    <color name="nako_surface_variant">#F3F1F7</color>
+    <color name="nako_on_surface_variant">#49454F</color>
+    <color name="nako_surface_container">#F6F5F8</color>
+    <color name="nako_surface_container_high">#EEEDF2</color>
+    <color name="nako_outline">#79747E</color>
+    <color name="nako_outline_variant">#CAC4D0</color>
+
+    <!-- Error -->
+    <color name="nako_error">#B3261E</color>
+    <color name="nako_on_error">#FFFFFF</color>
+</resources>

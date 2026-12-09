@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    System splash icon: the lavender orb core (80dp diameter) centered on a 288dp canvas.
+    The in-app splash draws its orb core at the same size and position for a seamless handoff.
+    The color resolves per theme (violet in light mode, lavender in dark mode).
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:width="288dp"
+    android:height="288dp"
+    android:viewportWidth="288"
+    android:viewportHeight="288"
+    tools:ignore="VectorLargeSize">
+    <path
+        android:fillColor="@color/nako_accent"
+        android:pathData="M144,104a40,40 0 1,0 0,80a40,40 0 1,0 0,-80z" />
+</vector>

@@ -1,0 +1,72 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!--
+        Single theme for both modes. Light/dark differences come only from the semantic
+        color names in values/colors.xml and values-night/colors.xml.
+    -->
+    <style name="Base.Theme.NAKO" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Primary (black / white) -->
+        <item name="colorPrimary">@color/nako_primary</item>
+        <item name="colorOnPrimary">@color/nako_on_primary</item>
+        <item name="colorPrimaryContainer">@color/nako_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/nako_on_primary_container</item>
+
+        <!-- Secondary (white / black) -->
+        <item name="colorSecondary">@color/nako_secondary</item>
+        <item name="colorOnSecondary">@color/nako_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/nako_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/nako_on_secondary_container</item>
+
+        <!-- Accent (violet / lavender) is exposed as the tertiary role -->
+        <item name="colorTertiary">@color/nako_accent</item>
+        <item name="colorOnTertiary">@color/nako_on_accent</item>
+        <item name="colorTertiaryContainer">@color/nako_accent_container</item>
+        <item name="colorOnTertiaryContainer">@color/nako_on_accent_container</item>
+
+        <!-- Surfaces -->
+        <item name="android:colorBackground">@color/nako_background</item>
+        <item name="colorOnBackground">@color/nako_on_background</item>
+        <item name="colorSurface">@color/nako_surface</item>
+        <item name="colorOnSurface">@color/nako_on_surface</item>
+        <item name="colorSurfaceVariant">@color/nako_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/nako_on_surface_variant</item>
+        <item name="colorSurfaceContainer">@color/nako_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/nako_surface_container_high</item>
+        <item name="colorOutline">@color/nako_outline</item>
+        <item name="colorOutlineVariant">@color/nako_outline_variant</item>
+
+        <!-- Error -->
+        <item name="colorError">@color/nako_error</item>
+        <item name="colorOnError">@color/nako_on_error</item>
+
+        <!-- Shapes: rounded, modern look -->
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.NAKO.Small</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.NAKO.Medium</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.NAKO.Large</item>
+
+        <!-- Typography -->
+        <item name="textAppearanceDisplayMedium">@style/TextAppearance.NAKO.DisplayMedium</item>
+        <item name="textAppearanceHeadlineLarge">@style/TextAppearance.NAKO.HeadlineLarge</item>
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.NAKO.HeadlineMedium</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.NAKO.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.NAKO.TitleMedium</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.NAKO.BodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.NAKO.BodyMedium</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.NAKO.LabelLarge</item>
+
+        <!-- Component styles -->
+        <item name="materialButtonStyle">@style/Widget.NAKO.Button</item>
+        <item name="materialButtonOutlinedStyle">@style/Widget.NAKO.Button.Outlined</item>
+        <item name="borderlessButtonStyle">@style/Widget.NAKO.Button.Text</item>
+        <item name="materialCardViewStyle">@style/Widget.NAKO.Card</item>
+        <item name="textInputStyle">@style/Widget.NAKO.TextInputLayout</item>
+    </style>
+
+    <style name="Theme.NAKO" parent="Base.Theme.NAKO" />
+
+    <!-- Launcher theme: system splash (Android 12+ API, backported by core-splashscreen). -->
+    <style name="Theme.NAKO.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/nako_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_orb</item>
+        <item name="postSplashScreenTheme">@style/Theme.NAKO</item>
+    </style>
+</resources>

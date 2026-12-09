@@ -1,0 +1,55 @@
+<resources>
+    <string name="app_name">NAKO</string>
+    <string name="home_tagline">Speak English with confidence</string>
+    <string name="home_welcome">Welcome, %1$s</string>
+    <string name="home_sign_out">Sign out</string>
+    <string name="home_theme_title">Appearance</string>
+    <string name="home_dark_mode">Dark mode</string>
+    <string name="home_preview_title">Style preview</string>
+    <string name="home_button_filled">Filled button</string>
+    <string name="home_button_accent">Accent button</string>
+    <string name="home_button_outlined">Outlined button</string>
+    <string name="home_button_text">Text button</string>
+    <string name="home_input_hint">Sample input</string>
+    <string name="splash_letter_n">N</string>
+    <string name="splash_letter_a">A</string>
+    <string name="splash_letter_k">K</string>
+    <string name="splash_letter_o">O</string>
+
+    <!-- Auth: labels -->
+    <string name="auth_email">Email</string>
+    <string name="auth_username">Username</string>
+    <string name="auth_password">Password</string>
+    <string name="auth_username_helper">3-20 characters: letters, numbers, underscore</string>
+    <string name="auth_password_helper">At least 8 characters with a letter and a number</string>
+    <string name="auth_login_title">Welcome back</string>
+    <string name="auth_login_subtitle">Log in to keep improving your spoken English</string>
+    <string name="auth_login_button">Log in</string>
+    <string name="auth_signup_title">Create your account</string>
+    <string name="auth_signup_subtitle">Join NAKO and start speaking with confidence</string>
+    <string name="auth_signup_button">Sign up</string>
+    <string name="auth_no_account">New to NAKO?</string>
+    <string name="auth_have_account">Already have an account?</string>
+    <string name="auth_go_signup">Sign up</string>
+    <string name="auth_go_login">Log in</string>
+    <string name="auth_loading">Please wait</string>
+
+    <!-- Auth: validation errors -->
+    <string name="error_email_required">Enter your email</string>
+    <string name="error_email_invalid">Enter a valid email address</string>
+    <string name="error_username_required">Choose a username</string>
+    <string name="error_username_invalid">Use 3-20 letters, numbers or underscores</string>
+    <string name="error_password_required">Enter your password</string>
+    <string name="error_password_weak">Use at least 8 characters with a letter and a number</string>
+    <string name="error_password_too_long">Password is too long (max 64 characters)</string>
+
+    <!-- Auth: server errors -->
+    <string name="error_invalid_credentials">Incorrect email or password</string>
+    <string name="error_email_in_use">An account with this email already exists</string>
+    <string name="error_weak_password_server">Password is too weak. Try a longer one</string>
+    <string name="error_network">No internet connection. Check your network and try again</string>
+    <string name="error_too_many_requests">Too many attempts. Please try again later</string>
+    <string name="error_user_disabled">This account has been disabled</string>
+    <string name="error_firebase_not_configured">Firebase is not set up yet. Add google-services.json and rebuild</string>
+    <string name="error_generic">Something went wrong. Please try again</string>
+</resources>
