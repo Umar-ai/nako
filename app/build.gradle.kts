@@ -58,9 +58,11 @@ dependencies {
     implementation(libs.firebase.crashlytics)
     implementation(libs.firebase.ai)
     implementation(libs.reactive.streams)
+    implementation(libs.okhttp)
     implementation("com.google.firebase:firebase-appcheck")
     debugImplementation("com.google.firebase:firebase-appcheck-debug")
     testImplementation(libs.junit)
+    testImplementation(libs.org.json)
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)
 }

@@ -42,9 +42,25 @@
     <string name="conversation_leave_end">End &amp; save</string>
     <string name="conversation_leave_discard">Discard</string>
     <string name="conversation_leave_cancel">Keep talking</string>
-    <string name="conversation_ended_title">Session captured</string>
-    <string name="conversation_ended_summary">Duration: %1$s\nTurns recorded: %2$d\nWAV saved: %3$s\n\nPronunciation and grammar evaluation arrive in Phase 3.</string>
-    <string name="conversation_ended_done">Back</string>
+
+    <!-- Evaluation screen (Phase 3) -->
+    <string name="evaluating_title">Evaluating your session</string>
+    <string name="evaluating_subtitle">This takes just a few seconds</string>
+    <string name="evaluating_step_stats">Calculating speaking stats…</string>
+    <string name="evaluating_step_pronunciation">Analyzing pronunciation…</string>
+    <string name="evaluating_step_grammar">Checking grammar…</string>
+    <string name="evaluating_too_short_title">Conversation too short to evaluate</string>
+    <string name="evaluating_too_short_subtitle">Speak a little longer for accurate feedback</string>
+    <string name="evaluating_too_short_body">You spoke %1$d words in this session. NAKO needs at least %2$d spoken words to analyze your pronunciation, grammar, and fluency.</string>
+    <string name="evaluating_error_title">Could not finish evaluation</string>
+    <string name="evaluating_error_subtitle">Your transcript and recording are still saved</string>
+    <string name="evaluating_ready_title">Evaluation complete</string>
+    <string name="evaluating_ready_subtitle">Summary preview (full report screen in Phase 4)</string>
+    <string name="evaluating_preview_overall">Overall score: %1$d / 100</string>
+    <string name="evaluating_pronunciation_unavailable">Unavailable</string>
+    <string name="evaluating_retry">Retry evaluation</string>
+    <string name="evaluating_practice_again">Practice again</string>
+    <string name="evaluating_back_home">Back to home</string>
     <string name="home_theme_title">Appearance</string>
     <string name="home_dark_mode">Dark mode</string>
     <string name="home_preview_title">Style preview</string>

@@ -3,6 +3,7 @@ package com.umar.nako.data;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.umar.nako.data.model.EvaluationReport;
 import com.umar.nako.data.model.TranscriptTurn;
 
 import java.util.ArrayList;
@@ -10,9 +11,9 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * Holds the most recently completed live conversation session in memory so the evaluation
- * and report screens (Phase 3+) can read the local WAV file path and ordered transcript turns
- * without passing large transcript lists through Intent extras.
+ * Holds the most recently completed live conversation session and evaluation report in memory
+ * so the evaluation and report screens (Phase 3+) can read the local WAV file path, ordered
+ * transcript turns, and evaluated results without passing large objects through Intent extras.
  */
 public final class ConversationSessionStore {
 
@@ -68,6 +69,8 @@ public final class ConversationSessionStore {
 
     @Nullable
     private volatile SessionRecord latestSession;
+    @Nullable
+    private volatile EvaluationReport latestReport;
 
     private ConversationSessionStore() {
     }
@@ -84,5 +87,14 @@ public final class ConversationSessionStore {
     @Nullable
     public SessionRecord getLatestSession() {
         return latestSession;
+    }
+
+    public void setLatestReport(@Nullable EvaluationReport report) {
+        this.latestReport = report;
+    }
+
+    @Nullable
+    public EvaluationReport getLatestReport() {
+        return latestReport;
     }
 }

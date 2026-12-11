@@ -36,7 +36,6 @@ import com.umar.nako.data.model.TranscriptTurn;
 import com.umar.nako.databinding.ActivityConversationBinding;
 import com.umar.nako.ui.widget.VoiceOrbView;
 
-import java.io.File;
 import java.util.List;
 import java.util.Locale;
 
@@ -218,7 +217,7 @@ public class ConversationActivity extends AppCompatActivity {
             ConversationSessionStore.SessionRecord completed = state.getCompletedRecord();
             if (completed != null && !completionHandled) {
                 completionHandled = true;
-                onConversationCompleted(completed);
+                onConversationCompleted();
             }
         });
     }
@@ -377,24 +376,13 @@ public class ConversationActivity extends AppCompatActivity {
     }
 
     /**
-     * Phase 2 handoff: confirms the WAV file and ordered transcript were saved cleanly.
-     * In Phase 3, this transitions directly to EvaluatingActivity.
+     * Phase 3 handoff: navigates directly to {@link EvaluatingActivity}, which reads the stored
+     * WAV file path and ordered transcript turns from {@link ConversationSessionStore}.
      */
-    private void onConversationCompleted(@NonNull ConversationSessionStore.SessionRecord record) {
-        String wavName = new File(record.getWavFilePath()).getName();
-        String message = getString(
-                R.string.conversation_ended_summary,
-                formatDuration(record.getDurationSec()),
-                record.getTurns().size(),
-                wavName
-        );
-
-        new MaterialAlertDialogBuilder(this)
-                .setTitle(R.string.conversation_ended_title)
-                .setMessage(message)
-                .setCancelable(false)
-                .setPositiveButton(R.string.conversation_ended_done, (d, w) -> finish())
-                .show();
+    private void onConversationCompleted() {
+        Intent intent = new Intent(this, EvaluatingActivity.class);
+        startActivity(intent);
+        finish();
     }
 
     @NonNull
