@@ -3,6 +3,48 @@
     <string name="home_tagline">Speak English with confidence</string>
     <string name="home_welcome">Welcome, %1$s</string>
     <string name="home_sign_out">Sign out</string>
+    <string name="home_start_conversation">Start Conversation</string>
+    <string name="back">Back</string>
+
+    <!-- Conversation: start screen -->
+    <string name="conversation_start_title">Let’s talk</string>
+    <string name="conversation_start_explanation">Talk about anything you like. I’ll listen, reply, and give you detailed feedback when you finish.</string>
+    <string name="conversation_start_tip">Use headphones for best results</string>
+    <string name="conversation_start_button">Start</string>
+
+    <!-- Conversation: live session (Phase 2) -->
+    <string name="conversation_mic_permission_title">Microphone access needed</string>
+    <string name="conversation_mic_permission_body">NAKO uses your microphone so your AI English teacher can hear you in real time and analyze your pronunciation when you finish.</string>
+    <string name="conversation_mic_denied_body">Microphone permission was denied. Please allow microphone access to speak with your AI teacher, or go back.</string>
+    <string name="conversation_mic_permission_allow">Allow microphone</string>
+    <string name="conversation_mic_permission_settings">Open app settings</string>
+    <string name="conversation_mic_permission_back">Go back</string>
+    <string name="conversation_timer_default">00:00</string>
+    <string name="conversation_toggle_transcript_hide">Hide transcript</string>
+    <string name="conversation_toggle_transcript_show">Show transcript</string>
+    <string name="conversation_state_connecting">Connecting to your teacher…</string>
+    <string name="conversation_state_listening">Listening</string>
+    <string name="conversation_state_ai_speaking">Teacher speaking</string>
+    <string name="conversation_state_error">Connection paused</string>
+    <string name="conversation_state_ending">Finishing session…</string>
+    <string name="conversation_hint_connecting">Setting up live voice stream</string>
+    <string name="conversation_hint_listening">Speak naturally — talk about anything you like</string>
+    <string name="conversation_hint_ai_speaking">Speak anytime to interrupt</string>
+    <string name="conversation_hint_error">Your progress and audio so far are safe</string>
+    <string name="conversation_hint_ending">Saving audio and transcript</string>
+    <string name="conversation_transcript_placeholder">Your live transcript will appear here as you and your teacher speak…</string>
+    <string name="conversation_speaker_you">You</string>
+    <string name="conversation_speaker_teacher">Teacher</string>
+    <string name="conversation_retry">Retry</string>
+    <string name="conversation_end_button">End conversation</string>
+    <string name="conversation_leave_title">Leave conversation?</string>
+    <string name="conversation_leave_message">Your live voice session is still active. Do you want to end and save it, or discard and go back?</string>
+    <string name="conversation_leave_end">End &amp; save</string>
+    <string name="conversation_leave_discard">Discard</string>
+    <string name="conversation_leave_cancel">Keep talking</string>
+    <string name="conversation_ended_title">Session captured</string>
+    <string name="conversation_ended_summary">Duration: %1$s\nTurns recorded: %2$d\nWAV saved: %3$s\n\nPronunciation and grammar evaluation arrive in Phase 3.</string>
+    <string name="conversation_ended_done">Back</string>
     <string name="home_theme_title">Appearance</string>
     <string name="home_dark_mode">Dark mode</string>
     <string name="home_preview_title">Style preview</string>

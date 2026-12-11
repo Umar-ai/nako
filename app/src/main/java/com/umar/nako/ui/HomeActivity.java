@@ -45,6 +45,9 @@ public class HomeActivity extends AppCompatActivity {
         binding.switchDarkMode.setOnCheckedChangeListener(
                 (button, isChecked) -> ThemeManager.setDarkEnabled(this, isChecked));
 
+        binding.buttonStartConversation.setOnClickListener(v ->
+                startActivity(new Intent(this, ConversationStartActivity.class)));
+
         binding.buttonSignOut.setOnClickListener(v -> {
             authRepository.signOut();
             Intent intent = new Intent(this, LoginActivity.class);

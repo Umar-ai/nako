@@ -12,6 +12,7 @@ import android.util.AttributeSet;
 import android.view.View;
 import android.view.animation.LinearInterpolator;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.graphics.ColorUtils;
 
@@ -21,8 +22,20 @@ import com.google.android.material.color.MaterialColors;
  * The NAKO voice orb: a lavender core that pulses, with a soft glow and sound-wave ripples.
  * The core is drawn at 1/7 of the view size (80dp when the view is 280dp), which matches the
  * system splash icon. The color comes from the theme's colorTertiary (the accent).
+ *
+ * <p>Supports conversation visual modes ({@link Mode#CONNECTING}, {@link Mode#LISTENING},
+ * {@link Mode#AI_SPEAKING}, {@link Mode#PAUSED}) while preserving {@link Mode#DEFAULT} for the
+ * splash and conversation-start screens.
  */
 public class VoiceOrbView extends View {
+
+    public enum Mode {
+        DEFAULT,
+        CONNECTING,
+        LISTENING,
+        AI_SPEAKING,
+        PAUSED
+    }
 
     private static final long CYCLE_MS = 2400L;       // One full ripple cycle (two core pulses).
     private static final long INTRO_MS = 200L;        // Glow and ripples fade in over this time.
@@ -37,7 +50,7 @@ public class VoiceOrbView extends View {
     private final Paint ripplePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final ValueAnimator animator = ValueAnimator.ofFloat(0f, 1f);
 
-    private int orbColor;
+    private final int orbColor;
     private float coreRadius;
     private float glowRadius;
     private float maxRippleRadius;
@@ -46,6 +59,11 @@ public class VoiceOrbView extends View {
     private float intro = 1f;     // 0..1 fade-in factor for glow and ripples
     private long startTime;
     private boolean animating;
+
+    @NonNull
+    private Mode mode = Mode.DEFAULT;
+    private float targetVoiceLevel = 0f;
+    private float smoothedVoiceLevel = 0f;
 
     public VoiceOrbView(Context context) {
         this(context, null);
@@ -75,8 +93,41 @@ public class VoiceOrbView extends View {
         animator.addUpdateListener(a -> {
             phase = (float) a.getAnimatedValue();
             intro = Math.min(1f, (SystemClock.uptimeMillis() - startTime) / (float) INTRO_MS);
+            smoothedVoiceLevel += (targetVoiceLevel - smoothedVoiceLevel) * 0.25f;
             invalidate();
         });
+    }
+
+    /** Sets the visual animation style for live conversation states. */
+    public void setMode(@NonNull Mode newMode) {
+        if (this.mode == newMode) {
+            return;
+        }
+        this.mode = newMode;
+        if (newMode == Mode.PAUSED) {
+            targetVoiceLevel = 0f;
+            smoothedVoiceLevel = 0f;
+            stop();
+        } else {
+            long desiredDuration = (newMode == Mode.AI_SPEAKING) ? 1500L
+                    : (newMode == Mode.CONNECTING) ? 3000L
+                    : CYCLE_MS;
+            animator.setDuration(desiredDuration);
+            if (!animator.isRunning()) {
+                start();
+            } else {
+                invalidate();
+            }
+        }
+    }
+
+    /** Updates the normalized [0..1] microphone voice level while in {@link Mode#LISTENING}. */
+    public void setVoiceLevel(float level) {
+        this.targetVoiceLevel = Math.max(0f, Math.min(1f, level));
+        if (!animator.isRunning()) {
+            smoothedVoiceLevel = targetVoiceLevel;
+            invalidate();
+        }
     }
 
     /** Starts the pulse and ripple animation. If system animations are off, shows a still orb. */
@@ -124,20 +175,49 @@ public class VoiceOrbView extends View {
         float cx = getWidth() / 2f;
         float cy = getHeight() / 2f;
 
-        // Two soft pulses per cycle; equals 1.0 at phase 0 so the core matches the splash icon.
-        float pulse = 1f + PULSE_AMPLITUDE
-                * (0.5f - 0.5f * (float) Math.cos(4.0 * Math.PI * phase));
+        float baseWave = 0.5f - 0.5f * (float) Math.cos(4.0 * Math.PI * phase);
+        float pulse;
+        float rippleAlphaScale;
+        boolean drawRipples = animating;
 
-        glowPaint.setAlpha(Math.round(255f * intro));
+        switch (mode) {
+            case CONNECTING:
+                pulse = 1f + 0.06f * baseWave;
+                rippleAlphaScale = 0.35f;
+                break;
+            case LISTENING:
+                pulse = 1f + 0.05f * baseWave + 0.24f * smoothedVoiceLevel;
+                rippleAlphaScale = 0.30f + 0.70f * smoothedVoiceLevel;
+                break;
+            case AI_SPEAKING:
+                pulse = 1f + 0.18f * baseWave;
+                rippleAlphaScale = 1.15f;
+                break;
+            case PAUSED:
+                pulse = 1f;
+                rippleAlphaScale = 0f;
+                drawRipples = false;
+                break;
+            case DEFAULT:
+            default:
+                pulse = 1f + PULSE_AMPLITUDE * baseWave;
+                rippleAlphaScale = 1f;
+                break;
+        }
+
+        int coreAlpha = (mode == Mode.PAUSED) ? 140 : 255;
+        corePaint.setAlpha(coreAlpha);
+
+        glowPaint.setAlpha(Math.round((mode == Mode.PAUSED ? 90f : 255f) * intro));
         canvas.drawCircle(cx, cy, glowRadius * pulse, glowPaint);
 
-        if (animating) {
+        if (drawRipples) {
             float startRadius = coreRadius * 1.15f;
             for (int i = 0; i < RIPPLE_COUNT; i++) {
                 float t = (phase + i / (float) RIPPLE_COUNT) % 1f;
                 float eased = 1f - (1f - t) * (1f - t);   // Fast start, slow end.
                 float radius = startRadius + eased * (maxRippleRadius - startRadius);
-                float alpha = (1f - t) * (1f - t) * RIPPLE_MAX_ALPHA * intro;
+                float alpha = Math.min(1f, (1f - t) * (1f - t) * RIPPLE_MAX_ALPHA * rippleAlphaScale * intro);
                 ripplePaint.setAlpha(Math.round(255f * alpha));
                 canvas.drawCircle(cx, cy, radius, ripplePaint);
             }
